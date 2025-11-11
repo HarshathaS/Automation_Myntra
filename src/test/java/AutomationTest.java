@@ -29,8 +29,8 @@ public class AutomationTest {
     By SearchBrandBox=By.xpath("//input[@class='filter-search-inputBox']");
     By productTitle=By.xpath("//h1[@class='pdp-title']");
     By productPrice=By.xpath("//p[@class='pdp-discount-container']//span[@class='pdp-price']");
-    By ProductNameLocator=By.xpath("//div[@class='search-searchProductsContainer row-base']");
-    String ProductToFind="//div[@class='product-productMetaInfo']//h3[@class='product-brand']";
+    By ProductNameLocator=By.xpath("//div[@class='search-searchProductsContainer row-base']//div[@class='product-productMetaInfo']");
+    String ProductToFind="h3[@class='product-brand']";
 
     By slideLeft=By.id("rootRailThumbLeft");
     By slideRight=By.id("rootRailThumbRight");
@@ -73,23 +73,25 @@ public class AutomationTest {
 
         actions.clickAndHold(maxHandle).moveByOffset(-186,0).release().build().perform();
 
-        Thread.sleep(5000);
+        Thread.sleep(3000);
 
         wait.until(ExpectedConditions.presenceOfElementLocated(ProductNameLocator));
 
-        List<WebElement> restaurantNames = driver.findElements(ProductNameLocator);
+        List<WebElement> ProductNames = driver.findElements(ProductNameLocator);
 
         boolean isFound = false;
-        for (WebElement nameElement : restaurantNames) {
-            if (nameElement.getText().equalsIgnoreCase(ProductToFind)) {
+        for (WebElement nameElement : ProductNames) {
+            String proName=nameElement.getText();
+            System.out.println("This is the name given: "+proName);
+            if (proName.contains(BrandName)) {
                 isFound = true;
-                System.out.println("SUCCESS: Product" + ProductToFind + "' is listed!");
+                System.out.println("SUCCESS: Product" + BrandName+ "' is listed!");
                 break;
             }
         }
 
         if (!isFound) {
-            System.out.println("FAILURE: Product name" + ProductToFind + " was not found in the results.");
+            System.out.println("FAILURE: Product name was not found in the results.");
         }
 
         WebElement firstResult=wait.until(ExpectedConditions.visibilityOfElementLocated(FirstElement));
