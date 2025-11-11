@@ -11,7 +11,6 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.sql.SQLOutput;
 import java.time.Duration;
 import java.util.*;
 
@@ -22,7 +21,6 @@ public class AutomationTest {
     String titleName="Myntra";
     String SearchTerm="Men T-Shirt";
     String BrandName="Puma";
-    String PriceRange="₹500 – ₹1000";
 
     By SearchInput = By.xpath("//input[@class='desktop-searchBar']");
     By SearchBrand =By.xpath("//div[@class='filter-search-filterSearchBox']");
