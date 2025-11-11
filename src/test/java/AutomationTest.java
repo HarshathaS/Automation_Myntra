@@ -31,8 +31,9 @@ public class AutomationTest {
     By SearchBrandBox=By.xpath("//input[@class='filter-search-inputBox']");
     By productTitle=By.xpath("//h1[@class='pdp-title']");
     By productPrice=By.xpath("//p[@class='pdp-discount-container']//span[@class='pdp-price']");
+    By ProductNameLocator=By.xpath("//div[@class='search-searchProductsContainer row-base']");
+    String ProductToFind="//div[@class='product-productMetaInfo']//h3[@class='product-brand']";
 
-    By slideBar=By.id("rootRail");
     By slideLeft=By.id("rootRailThumbLeft");
     By slideRight=By.id("rootRailThumbRight");
 
@@ -75,6 +76,23 @@ public class AutomationTest {
         actions.clickAndHold(maxHandle).moveByOffset(-186,0).release().build().perform();
 
         Thread.sleep(5000);
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(ProductNameLocator));
+
+        List<WebElement> restaurantNames = driver.findElements(ProductNameLocator);
+
+        boolean isFound = false;
+        for (WebElement nameElement : restaurantNames) {
+            if (nameElement.getText().equalsIgnoreCase(ProductToFind)) {
+                isFound = true;
+                System.out.println("SUCCESS: Product" + ProductToFind + "' is listed!");
+                break;
+            }
+        }
+
+        if (!isFound) {
+            System.out.println("FAILURE: Product name" + ProductToFind + " was not found in the results.");
+        }
 
         WebElement firstResult=wait.until(ExpectedConditions.visibilityOfElementLocated(FirstElement));
         firstResult.click();
